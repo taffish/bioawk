@@ -1,0 +1,2 @@
+<taf-app:container:ghcr.io/taffish/bioawk:1.0-r1>
+bioawk ::*ARGV*::
