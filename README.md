@@ -1,39 +1,34 @@
 # bioawk
 
-TAFFISH wrapper for [`lh3/bioawk`](https://github.com/lh3/bioawk), a BWK
-awk-derived command-line tool with built-in parsing support for common
-biological text formats.
+bioawk extends awk with named fields for sequence, alignment, variant and annotation records.
 
-## Package
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
 
-- name: `bioawk`
-- command: `taf-bioawk`
-- upstream: `lh3/bioawk`
-- packaged upstream version: `v1.0`
-- TAFFISH package version: `1.0-r1`
-- platforms: `linux/amd64`, `linux/arm64`
-- wrapper license: Apache-2.0
-- upstream license: Lucent permissive notice in the bundled BWK awk source;
-  the upstream repository does not provide a separate SPDX-style LICENSE file
+**TAFFISH Tool** · `bioawk` · `1.0-r1` · [Upstream](https://github.com/lh3/bioawk) · [TAFFISH Hub](https://taffish.github.io/en/apps/bioawk/1.0-r1/)
 
-## What Is Included
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
-This app builds bioawk from the upstream `v1.0` source archive and installs the
-single `bioawk` executable together with upstream README/FIXES/awk manual
-materials and the Lucent notice extracted from the bundled BWK awk source.
+## Installation
 
-Bioawk extends BWK awk with:
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
 
-- `-c fastx` for FASTA/FASTQ records with `$name`, `$seq`, `$qual`, and
-  `$comment`;
-- `-c sam`, `-c vcf`, `-c bed`, and `-c gff` with named biological fields;
-- `-c hdr` / `-c header` for table columns named by the first input line;
-- `-t`, equivalent to tab input/output delimiters;
-- biological helper functions such as `revcomp()`;
-- gzip input support when `-c` mode is used.
+Container platforms: `linux/amd64`, `linux/arm64`.
 
-There is no external database, reference bundle, model, service, or interpreter
-required at runtime.
+```sh
+taf update
+taf install bioawk 1.0-r1
+```
+
+## Quick Start
+
+Start with `reads.fa` in a fresh working directory. Both `lengths.awk` and `lengths.tsv` will be written here.
+
+```sh
+printf '{print $name "\t" length($seq)}\n' > lengths.awk
+taf-bioawk-v1.0-r1 bioawk -c fastx -f lengths.awk reads.fa > lengths.tsv
+```
+
+Open `lengths.tsv` to check the sequence name and length for each FASTA record.
 
 ## Usage
 
@@ -91,7 +86,7 @@ TAFFISH package version and `/opt/bioawk/share/doc/bioawk/source.txt` bind this
 container to upstream tag `v1.0` and source checksum
 `5cbef3f39b085daba45510ff450afcf943cfdfdd483a546c8a509d3075ff51b5`.
 
-## Examples
+### Examples
 
 FASTA sequence lengths:
 
@@ -127,19 +122,7 @@ printf '{print $_CHROM, $POS, $sampleA}\n' > sample-column.awk
 grep -v '^##' variants.vcf | taf-bioawk bioawk -tc hdr -f sample-column.awk
 ```
 
-## Boundaries
-
-This package is intentionally a thin bioawk runtime. It does not bundle
-samtools, bcftools, bedtools, reference genomes, annotation databases, workflow
-scripts, or large example datasets. If a pipeline needs to transform BAM to SAM
-or pre-filter VCF/BED/GFF inputs, use the relevant TAFFISH tool app upstream of
-bioawk.
-
-Bioawk can read gzip-compressed biological inputs only when `-c` mode is active,
-matching the upstream README. Plain awk mode falls back to the original BWK awk
-line reader.
-
-## Verification
+### Verification
 
 The container build and TAFFISH smoke checks verify:
 
@@ -156,13 +139,96 @@ The container build and TAFFISH smoke checks verify:
 These smoke checks validate packaging and basic runtime behavior. They do not
 replace scientific validation of a full downstream workflow.
 
-## Upstream
+### TAFFISH help
+
+```sh
+taf-bioawk-v1.0-r1 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/bioawk/1.0-r1/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
+
+Bioawk reads text files or standard input. It supports gzip input in biological format modes. The awk program determines which fields go to standard output or to files.
+
+## Technical Details
+
+Release: [v1.0-r1](https://github.com/taffish/bioawk/tree/v1.0-r1) · [Package manifest](https://github.com/taffish/bioawk/blob/cfd78f88447c7dc31c4d9c62d7d8e9207f2f915f/taffish.toml) · Image: `ghcr.io/taffish/bioawk:1.0-r1`
+
+<details>
+<summary>Package overview</summary>
+
+TAFFISH wrapper for [`lh3/bioawk`](https://github.com/lh3/bioawk), a BWK
+awk-derived command-line tool with built-in parsing support for common
+biological text formats.
+
+</details>
+
+<details>
+<summary>Package</summary>
+
+- name: `bioawk`
+- command: `taf-bioawk`
+- upstream: `lh3/bioawk`
+- packaged upstream version: `v1.0`
+- TAFFISH package version: `1.0-r1`
+- platforms: `linux/amd64`, `linux/arm64`
+- wrapper license: Apache-2.0
+- upstream license: Lucent permissive notice in the bundled BWK awk source;
+  the upstream repository does not provide a separate SPDX-style LICENSE file
+
+</details>
+
+<details>
+<summary>What Is Included</summary>
+
+This app builds bioawk from the upstream `v1.0` source archive and installs the
+single `bioawk` executable together with upstream README/FIXES/awk manual
+materials and the Lucent notice extracted from the bundled BWK awk source.
+
+Bioawk extends BWK awk with:
+
+- `-c fastx` for FASTA/FASTQ records with `$name`, `$seq`, `$qual`, and
+  `$comment`;
+- `-c sam`, `-c vcf`, `-c bed`, and `-c gff` with named biological fields;
+- `-c hdr` / `-c header` for table columns named by the first input line;
+- `-t`, equivalent to tab input/output delimiters;
+- biological helper functions such as `revcomp()`;
+- gzip input support when `-c` mode is used.
+
+There is no external database, reference bundle, model, service, or interpreter
+required at runtime.
+
+</details>
+
+<details>
+<summary>Boundaries</summary>
+
+This package is intentionally a thin bioawk runtime. It does not bundle
+samtools, bcftools, bedtools, reference genomes, annotation databases, workflow
+scripts, or large example datasets. If a pipeline needs to transform BAM to SAM
+or pre-filter VCF/BED/GFF inputs, use the relevant TAFFISH tool app upstream of
+bioawk.
+
+Bioawk can read gzip-compressed biological inputs only when `-c` mode is active,
+matching the upstream README. Plain awk mode falls back to the original BWK awk
+line reader.
+
+</details>
+
+## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: Lucent permissive license in bundled BWK awk source; upstream repository has no separate SPDX LICENSE file.
+
+### Upstream
 
 - homepage: <https://github.com/lh3/bioawk>
 - release: <https://github.com/lh3/bioawk/releases/tag/v1.0>
 - README/manual: <https://github.com/lh3/bioawk#readme>
 
-## License
+### License
 
 The TAFFISH app packaging files are licensed under Apache-2.0.
 
@@ -171,3 +237,7 @@ Lucent Technologies permissive notice in the source tree. The upstream
 repository does not provide a separate SPDX-style `LICENSE` file; the extracted
 notice is preserved in the image under
 `/opt/bioawk/share/licenses/bioawk/LICENSE.Lucent`.
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
