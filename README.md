@@ -8,6 +8,10 @@ bioawk extends awk with named fields for sequence, alignment, variant and annota
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+bioawk 1.0 provides `bioawk` for awk-style processing of biological text files, including gzip input. Use `bioawk -f program.awk` for complex programs because the launcher can alter special characters in inline code.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
