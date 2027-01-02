@@ -2,9 +2,14 @@
 
 bioawk extends awk with named fields for sequence, alignment, variant and annotation records.
 
-> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+bioawk is developed by the [bioawk project](https://github.com/lh3/bioawk). [TAFFISH](https://taffish.com) maintains this package and its container images.
 
-**TAFFISH Tool** · `bioawk` · `1.0-r1` · [Upstream](https://github.com/lh3/bioawk) · [TAFFISH Hub](https://taffish.github.io/en/apps/bioawk/1.0-r1/)
+> If you find TAFFISH useful in your research, please [cite our paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `bioawk` · `1.0-r1`
+
+📖 **Usage guide** — Explore commands and parameters on [TAFFISH Hub](https://taffish.github.io/en/apps/bioawk/1.0-r1/).\
+📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/bioawk) and [GHCR](https://github.com/taffish/bioawk/pkgs/container/bioawk).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
