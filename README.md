@@ -8,7 +8,7 @@ bioawk is developed by the [bioawk project](https://github.com/lh3/bioawk). [TAF
 
 **TAFFISH Tool** · `bioawk` · `1.0-r1`
 
-📖 **Usage guide** — Explore commands and parameters on [TAFFISH Hub](https://taffish.github.io/en/apps/bioawk/1.0-r1/).\
+📖 **Usage guide** — See how to install and use this version on [TAFFISH Hub](https://taffish.github.io/en/apps/bioawk/1.0-r1/).\
 📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/bioawk) and [GHCR](https://github.com/taffish/bioawk/pkgs/container/bioawk).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
